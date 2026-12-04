@@ -1,0 +1,20 @@
+# ==============================================================================
+# License Plate Recognition YOLO — Dependencies (Giai doan 1: Detection)
+# Moi truong:
+#   Python 3.12.10 | Windows 11 | CUDA 12.6 (RTX 4050 6GB)
+#   torch==2.14.1+cu126 | torchvision==0.29.1+cu126
+#   ultralytics==8.4.224 | opencv-python==5.1.0.95 | numpy==2.5.4
+#
+# Huong dan cai dat:
+#   1. python -m venv .venv
+#   2. .\.venv\Scripts\Activate.ps1
+#   3. (May co GPU NVIDIA) python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+#   4. python -m pip install -r requirements.txt
+# ==============================================================================
+
+# Thu vien trong train.py & test_video.py
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.4.0
+opencv-python>=4.8.0
+numpy>=1.26.0
