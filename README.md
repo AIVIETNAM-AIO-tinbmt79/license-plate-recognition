@@ -18,6 +18,8 @@ Kho lưu trữ được tổ chức tách biệt giữa dữ liệu gốc, trọ
 License Plate Recognition YOLO/
 │
 ├── README.md                          # Tổng hợp phương pháp và kết quả thực nghiệm 6 mô hình (tệp này)
+├── requirements.txt                   # Danh sách thư viện Python cần cài đặt
+├── .gitignore                         # Quy tắc loại trừ môi trường ảo và tệp tạm khi quản lý mã nguồn
 ├── data.yaml                          # Khai báo đường dẫn tập dữ liệu và nhãn lớp (nc = 1: License_Plate)
 ├── train.py                           # Mã nguồn huấn luyện, đánh giá tự động và chuẩn hóa lưu trữ kết quả
 ├── test_video.py                      # Mã nguồn kiểm thử mô hình trực tiếp trên luồng video và camera
@@ -103,7 +105,7 @@ Tỷ lệ phân chia xấp xỉ `70% / 20% / 10%` đảm bảo tập kiểm th�
 
 ## 4. Kết quả Thực nghiệm của 6 Mô hình YOLO
 
-> Chi tiết riêng của từng mô hình lưu tại `experiments/<model_key>/MODEL_README.md`. Bảng số liệu tổng hợp dạng bảng tính lưu tại [comparison_6_models.csv](file:///d:/Subject_K5/XLAS/License%20Plate%20Recognition%20YOLO/experiments/summary/comparison_6_models.csv) và [comparison_6_models.md](file:///d:/Subject_K5/XLAS/License%20Plate%20Recognition%20YOLO/experiments/summary/comparison_6_models.md).
+> Chi tiết riêng của từng mô hình lưu tại `experiments/<model_key>/MODEL_README.md`. Bảng số liệu tổng hợp dạng bảng tính lưu tại [comparison_6_models.csv](experiments/summary/comparison_6_models.csv) và [comparison_6_models.md](experiments/summary/comparison_6_models.md).
 
 ### 4.1. Độ phức tạp mô hình và chi phí huấn luyện
 
@@ -153,6 +155,82 @@ Tổng thời gian huấn luyện hoàn chỉnh cả 6 mô hình (`300` chu kỳ
 
 *\*Tổng thời gian xử lý mỗi ảnh bao gồm bước tiền xử lý (Preprocess: `0.62–0.93 ms`), suy luận mạng (Inference: `2.56–6.91 ms`) và hậu xử lý lọc hộp trùng lặp NMS (Postprocess: `0.77–1.74 ms`).*
 
+### 4.5. Biểu đồ hội tụ huấn luyện (`Training & Validation Loss`) và các đường cong đánh giá (`Test Curves`)
+
+Toàn bộ đồ thị diễn biến hàm mất mát (`box_loss`, `cls_loss`, `dfl_loss` trong `03_training_charts/results.png`) và 4 đường cong đánh giá trên tập kiểm thử độc lập `1,020` ảnh (`06_test_evaluation/curves/`: `BoxPR_curve`, `BoxF1_curve`, `BoxP_curve`, `BoxR_curve`) của cả 6 mô hình được hiển thị trực tiếp bên dưới.
+
+#### 4.5.1. `YOLOv11s` — Mô hình chính được chọn (`mAP@0.5 = 0.9684`, `mAP@0.5:0.95 = 0.6969`, `F1 = 0.9691`)
+
+![YOLOv11s Training & Validation Loss](experiments/yolo11s/03_training_charts/results.png)
+
+| Precision–Recall (`BoxPR_curve`) | F1–Confidence (`BoxF1_curve`) |
+| :---: | :---: |
+| ![YOLOv11s BoxPR](experiments/yolo11s/06_test_evaluation/curves/BoxPR_curve.png) | ![YOLOv11s BoxF1](experiments/yolo11s/06_test_evaluation/curves/BoxF1_curve.png) |
+
+| Precision–Confidence (`BoxP_curve`) | Recall–Confidence (`BoxR_curve`) |
+| :---: | :---: |
+| ![YOLOv11s BoxP](experiments/yolo11s/06_test_evaluation/curves/BoxP_curve.png) | ![YOLOv11s BoxR](experiments/yolo11s/06_test_evaluation/curves/BoxR_curve.png) |
+
+#### 4.5.2. `YOLOv8s` (`mAP@0.5 = 0.9661`, `mAP@0.5:0.95 = 0.6957`, `F1 = 0.9646`)
+
+![YOLOv8s Training & Validation Loss](experiments/yolo8s/03_training_charts/results.png)
+
+| Precision–Recall (`BoxPR_curve`) | F1–Confidence (`BoxF1_curve`) |
+| :---: | :---: |
+| ![YOLOv8s BoxPR](experiments/yolo8s/06_test_evaluation/curves/BoxPR_curve.png) | ![YOLOv8s BoxF1](experiments/yolo8s/06_test_evaluation/curves/BoxF1_curve.png) |
+
+| Precision–Confidence (`BoxP_curve`) | Recall–Confidence (`BoxR_curve`) |
+| :---: | :---: |
+| ![YOLOv8s BoxP](experiments/yolo8s/06_test_evaluation/curves/BoxP_curve.png) | ![YOLOv8s BoxR](experiments/yolo8s/06_test_evaluation/curves/BoxR_curve.png) |
+
+#### 4.5.3. `YOLOv8n` (`mAP@0.5 = 0.9591`, `mAP@0.5:0.95 = 0.6890`, `F1 = 0.9653`)
+
+![YOLOv8n Training & Validation Loss](experiments/yolo8n/03_training_charts/results.png)
+
+| Precision–Recall (`BoxPR_curve`) | F1–Confidence (`BoxF1_curve`) |
+| :---: | :---: |
+| ![YOLOv8n BoxPR](experiments/yolo8n/06_test_evaluation/curves/BoxPR_curve.png) | ![YOLOv8n BoxF1](experiments/yolo8n/06_test_evaluation/curves/BoxF1_curve.png) |
+
+| Precision–Confidence (`BoxP_curve`) | Recall–Confidence (`BoxR_curve`) |
+| :---: | :---: |
+| ![YOLOv8n BoxP](experiments/yolo8n/06_test_evaluation/curves/BoxP_curve.png) | ![YOLOv8n BoxR](experiments/yolo8n/06_test_evaluation/curves/BoxR_curve.png) |
+
+#### 4.5.4. `YOLOv11n` — Mô hình nhẹ & nhanh nhất (`mAP@0.5 = 0.9641`, `Precision = 0.9931`, `237.0 FPS`)
+
+![YOLOv11n Training & Validation Loss](experiments/yolo11n/03_training_charts/results.png)
+
+| Precision–Recall (`BoxPR_curve`) | F1–Confidence (`BoxF1_curve`) |
+| :---: | :---: |
+| ![YOLOv11n BoxPR](experiments/yolo11n/06_test_evaluation/curves/BoxPR_curve.png) | ![YOLOv11n BoxF1](experiments/yolo11n/06_test_evaluation/curves/BoxF1_curve.png) |
+
+| Precision–Confidence (`BoxP_curve`) | Recall–Confidence (`BoxR_curve`) |
+| :---: | :---: |
+| ![YOLOv11n BoxP](experiments/yolo11n/06_test_evaluation/curves/BoxP_curve.png) | ![YOLOv11n BoxR](experiments/yolo11n/06_test_evaluation/curves/BoxR_curve.png) |
+
+#### 4.5.5. `YOLOv12n` (`mAP@0.5 = 0.9670`, `mAP@0.5:0.95 = 0.6946`, `F1 = 0.9686`)
+
+![YOLOv12n Training & Validation Loss](experiments/yolo12n/03_training_charts/results.png)
+
+| Precision–Recall (`BoxPR_curve`) | F1–Confidence (`BoxF1_curve`) |
+| :---: | :---: |
+| ![YOLOv12n BoxPR](experiments/yolo12n/06_test_evaluation/curves/BoxPR_curve.png) | ![YOLOv12n BoxF1](experiments/yolo12n/06_test_evaluation/curves/BoxF1_curve.png) |
+
+| Precision–Confidence (`BoxP_curve`) | Recall–Confidence (`BoxR_curve`) |
+| :---: | :---: |
+| ![YOLOv12n BoxP](experiments/yolo12n/06_test_evaluation/curves/BoxP_curve.png) | ![YOLOv12n BoxR](experiments/yolo12n/06_test_evaluation/curves/BoxR_curve.png) |
+
+#### 4.5.6. `YOLOv12s` (`mAP@0.5 = 0.9670`, `mAP@0.5:0.95 = 0.6960`, `F1 = 0.9642`)
+
+![YOLOv12s Training & Validation Loss](experiments/yolo12s/03_training_charts/results.png)
+
+| Precision–Recall (`BoxPR_curve`) | F1–Confidence (`BoxF1_curve`) |
+| :---: | :---: |
+| ![YOLOv12s BoxPR](experiments/yolo12s/06_test_evaluation/curves/BoxPR_curve.png) | ![YOLOv12s BoxF1](experiments/yolo12s/06_test_evaluation/curves/BoxF1_curve.png) |
+
+| Precision–Confidence (`BoxP_curve`) | Recall–Confidence (`BoxR_curve`) |
+| :---: | :---: |
+| ![YOLOv12s BoxP](experiments/yolo12s/06_test_evaluation/curves/BoxP_curve.png) | ![YOLOv12s BoxR](experiments/yolo12s/06_test_evaluation/curves/BoxR_curve.png) |
+
 ---
 
 ## 5. Phân tích Học thuật và Lựa chọn Mô hình cho Giai đoạn 2
@@ -200,7 +278,7 @@ python train.py --export-summary
 ```
 
 ### 6.2. Kiểm thử mô hình trên Video hoặc Camera
-Sử dụng [test_video.py](file:///d:/Subject_K5/XLAS/License%20Plate%20Recognition%20YOLO/test_video.py) (mặc định hiển thị trực tiếp kết quả suy luận trên màn hình, không sinh tệp video dư thừa trừ khi truyền tham số `--save`):
+Sử dụng [test_video.py](test_video.py) (mặc định hiển thị trực tiếp kết quả suy luận trên màn hình, không sinh tệp video dư thừa trừ khi truyền tham số `--save`):
 
 ```powershell
 # Kiểm thử trên video với mô hình chính YOLOv11s (ngưỡng tối ưu conf = 0.316)
@@ -216,4 +294,4 @@ python test_video.py --source "D:\duong_dan\video.mp4" --model yolo12s --conf 0.
 ## 7. Tài liệu Đề cương Báo cáo Khoa học
 
 Đề cương chi tiết cho toàn bộ đồ án hai giai đoạn (tuân thủ cấu trúc 8 chương bắt buộc, định mức tối thiểu 40 trang nội dung chính, trích dẫn chuẩn IEEE, kèm thiết kế Khối tiền xử lý & phân đoạn ký tự ảnh biển số cổ điển, Giai đoạn 2A với nhánh Học máy tự huấn luyện ký tự `HOG + SVM / Random Forest / KNN`, và Giai đoạn 2B đối chứng 3 mô hình Deep Learning OCR tiền huấn luyện `Tesseract OCR`, `EasyOCR`, `PaddleOCR`) được trình bày tại:
-- [docs/SUON_BAO_CAO_DO_AN.md](file:///d:/Subject_K5/XLAS/License%20Plate%20Recognition%20YOLO/docs/SUON_BAO_CAO_DO_AN.md)
+- [docs/SUON_BAO_CAO_DO_AN.md](docs/SUON_BAO_CAO_DO_AN.md)

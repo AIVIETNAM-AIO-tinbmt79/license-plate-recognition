@@ -47,7 +47,31 @@
 
 ---
 
-## 4. Danh mục Dữ liệu Minh chứng trong Thư mục Thực nghiệm
+## 4. Biểu đồ Hội tụ Huấn luyện (`Training Loss`) và Đường cong Đánh giá (`Test Curves`)
+
+### 4.1. Đồ thị hội tụ hàm mất mát và độ chính xác (`03_training_charts/results.png`)
+
+![YOLOv11s Training & Validation Loss](03_training_charts/results.png)
+
+### 4.2. Các đường cong đánh giá trên tập Test độc lập (`06_test_evaluation/curves/`)
+
+| Precision–Recall (`BoxPR_curve`) | F1–Confidence (`BoxF1_curve`) |
+| :---: | :---: |
+| ![YOLOv11s BoxPR](06_test_evaluation/curves/BoxPR_curve.png) | ![YOLOv11s BoxF1](06_test_evaluation/curves/BoxF1_curve.png) |
+
+| Precision–Confidence (`BoxP_curve`) | Recall–Confidence (`BoxR_curve`) |
+| :---: | :---: |
+| ![YOLOv11s BoxP](06_test_evaluation/curves/BoxP_curve.png) | ![YOLOv11s BoxR](06_test_evaluation/curves/BoxR_curve.png) |
+
+### 4.3. Ma trận nhầm lẫn trên tập Test độc lập (`06_test_evaluation/confusion_matrix/`)
+
+| Ma trận nhầm lẫn (`confusion_matrix`) | Ma trận nhầm lẫn chuẩn hóa (`confusion_matrix_normalized`) |
+| :---: | :---: |
+| ![YOLOv11s Confusion Matrix](06_test_evaluation/confusion_matrix/confusion_matrix.png) | ![YOLOv11s Confusion Matrix Normalized](06_test_evaluation/confusion_matrix/confusion_matrix_normalized.png) |
+
+---
+
+## 5. Danh mục Dữ liệu Minh chứng trong Thư mục Thực nghiệm
 
 - `01_weights/`: Tệp trọng số tốt nhất (`best.pt`) và trọng số chu kỳ cuối (`last.pt`).
 - `02_logs_and_config/`: Tệp cấu hình huấn luyện (`args.yaml`), nhật ký số liệu theo từng chu kỳ (`results.csv`) và bản tổng hợp chỉ số định lượng (`metrics_summary.json`).

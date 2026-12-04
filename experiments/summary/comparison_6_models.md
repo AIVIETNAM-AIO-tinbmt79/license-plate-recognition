@@ -1,6 +1,6 @@
 # TỔNG HỢP KẾT QUẢ THỰC NGHIỆM ĐỐI CHỨNG 6 MÔ HÌNH YOLO — GIAI ĐOẠN 1
 
-- **Thời điểm xuất dữ liệu:** `2026-12-02 10:21:40`
+- **Thời điểm xuất dữ liệu:** `2026-12-04 22:27:00`
 - **Điều kiện đối chứng cố định:** Cùng tập dữ liệu (`7,057` Train / `2,048` Val / `1,020` Test), `imgsz = 640`, `epochs = 50`, `optimizer = AdamW (auto)`, `seed = 0`, `amp = True`, kích thước lô danh định `nbs = 64` trên cùng phần cứng `NVIDIA GeForce RTX 4050 Laptop GPU (6 GB VRAM)`.
 
 ---
