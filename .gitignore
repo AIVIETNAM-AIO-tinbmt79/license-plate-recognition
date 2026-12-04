@@ -1,0 +1,16 @@
+# Môi trường ảo Python (4.6 GB - bắt buộc bỏ qua)
+.venv/
+__pycache__/
+*.py[cod]
+
+# Bộ dữ liệu ảnh YOLO (Roboflow v11 - tải lại qua link trong README.md)
+train/
+valid/
+test/
+*.cache
+
+# Thư mục tạm 
+runs_active/
+
+# Bỏ checkpoint cuối (chỉ giữ best.pt trong experiments/ để repo gọn ~125 MB)
+experiments/*/01_weights/last.pt
