@@ -1,0 +1,20 @@
+image,preprocessed_image,information,conf,bottom_dist_px,score,time
+plate_images_onnx/01_HG53_LLP.jpg,plate_images_onnx/preprocessed/01_HG53_LLP.jpg,HG53 LLP,0.9363,524,0.605,0:00:00.08
+plate_images_onnx/02_KL57_ZYY.jpg,plate_images_onnx/preprocessed/02_KL57_ZYY.jpg,KL57 ZYY,0.9465,765,0.5003,0:00:00.08
+plate_images_onnx/03_FXI5_KZR.jpg,plate_images_onnx/preprocessed/03_FXI5_KZR.jpg,FXI5 KZR,0.8996,994,0.3929,0:00:00.08
+plate_images_onnx/04_LRO5_OUL.jpg,plate_images_onnx/preprocessed/04_LRO5_OUL.jpg,LRO5 OUL,0.8982,767,0.474,0:00:00.40
+plate_images_onnx/05_IA6YX.jpg,plate_images_onnx/preprocessed/05_IA6YX.jpg,IA6YX,0.9284,1055,0.3854,0:00:00.80
+plate_images_onnx/06_GYI4_NAO.jpg,plate_images_onnx/preprocessed/06_GYI4_NAO.jpg,GYI4 NAO,0.8804,44,0.8487,0:00:00.96
+plate_images_onnx/07_4ERS1O.jpg,plate_images_onnx/preprocessed/07_4ERS1O.jpg,4ERS1O,0.7628,434,0.5313,0:00:01.60
+plate_images_onnx/08_0EI9_SYC.jpg,plate_images_onnx/preprocessed/08_0EI9_SYC.jpg,0EI9 SYC,0.9346,795,0.4818,0:00:01.84
+plate_images_onnx/09_SGGG_NJP.jpg,plate_images_onnx/preprocessed/09_SGGG_NJP.jpg,SGGG NJP,0.9065,74,0.8523,0:00:02.80
+plate_images_onnx/10_1N65DT.jpg,plate_images_onnx/preprocessed/10_1N65DT.jpg,1N65DT,0.8712,37,0.8447,0:00:03.76
+plate_images_onnx/11_LDI2GF.jpg,plate_images_onnx/preprocessed/11_LDI2GF.jpg,LDI2GF,0.8219,1051,0.3423,0:00:03.84
+plate_images_onnx/12_GY64_VZG.jpg,plate_images_onnx/preprocessed/12_GY64_VZG.jpg,GY64 VZG,0.9584,118,0.8686,0:00:04.48
+plate_images_onnx/13_LO12_GFU.jpg,plate_images_onnx/preprocessed/13_LO12_GFU.jpg,LO12 GFU,0.8814,681,0.4997,0:00:04.56
+plate_images_onnx/14_PJ66_HFW.jpg,plate_images_onnx/preprocessed/14_PJ66_HFW.jpg,PJ66 HFW,0.9656,63,0.9162,0:00:04.64
+plate_images_onnx/15_PKORXV.jpg,plate_images_onnx/preprocessed/15_PKORXV.jpg,PKORXV,0.9744,106,0.892,0:00:05.20
+plate_images_onnx/16_YBI9_XPR.jpg,plate_images_onnx/preprocessed/16_YBI9_XPR.jpg,YBI9 XPR,0.9483,1002,0.4114,0:00:05.92
+plate_images_onnx/17_LM64_LMF.jpg,plate_images_onnx/preprocessed/17_LM64_LMF.jpg,LM64 LMF,0.931,110,0.8495,0:00:06.16
+plate_images_onnx/18_LAO7_NBA.jpg,plate_images_onnx/preprocessed/18_LAO7_NBA.jpg,LAO7 NBA,0.9524,833,0.4757,0:00:06.48
+plate_images_onnx/19_1GPI9XDO.jpg,plate_images_onnx/preprocessed/19_1GPI9XDO.jpg,1GPI9XDO,0.8876,243,0.7249,0:00:07.44

@@ -14,3 +14,4 @@ runs_active/
 
 # Bỏ checkpoint cuối (chỉ giữ best.pt trong experiments/ để repo gọn ~125 MB)
 experiments/*/01_weights/last.pt
+*.mp4
