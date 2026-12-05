@@ -12,9 +12,21 @@
 #   4. python -m pip install -r requirements.txt
 # ==============================================================================
 
-# Thu vien trong train.py & test_video.py
+# Thu vien trong train.py & test_video.py (Giai doan 1)
 torch>=2.0.0
 torchvision>=0.15.0
 ultralytics>=8.4.0
 opencv-python>=4.8.0
 numpy>=1.26.0
+
+# Thu vien cho Giai doan 2B (EasyOCR) & Tien xu ly
+# Luu y: De tranh xung dot voi opencv-python (GUI cv2.imshow), cai easyocr voi --no-deps
+# sau khi da cai cac goi phu thuoc duoi day:
+easyocr>=1.7.2
+scipy>=1.11.0
+scikit-image>=0.22.0
+python-bidi>=0.4.2
+PyYAML>=6.0
+Shapely>=2.0.0
+pyclipper>=1.3.0
+ninja>=1.11.0
