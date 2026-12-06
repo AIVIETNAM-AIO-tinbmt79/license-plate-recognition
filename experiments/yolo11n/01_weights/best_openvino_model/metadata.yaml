@@ -1,0 +1,24 @@
+description: Ultralytics YOLO11n model trained on D:\Subject_K5\XLAS\License Plate Recognition.v11i.yolov12\data.yaml
+author: Ultralytics
+date: "2026-12-07T01:27:27.773991+07:00"
+version: "8.4.226"
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 32
+task: detect
+head: Detect
+batch: 1
+imgsz:
+- 640
+- 640
+names:
+  0: License_Plate
+args:
+  data: null
+  batch: 1
+  fraction: 1.0
+  quantize: 16
+  nms: null
+  dynamic: false
+channels: 3
+end2end: false
