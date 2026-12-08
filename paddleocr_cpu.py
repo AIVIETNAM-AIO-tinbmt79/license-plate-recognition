@@ -17,7 +17,7 @@ from rapidocr_onnxruntime import RapidOCR
 # Khuyên dùng thư mục OpenVINO ("experiments/yolo11n/01_weights/best_openvino_model") để đạt FPS cao nhất trên CPU
 # Nếu chưa export OpenVINO, bạn vẫn giữ nguyên đường dẫn file .onnx cũ bình thường
 YOLO_WEIGHTS = "experiments/yolo11n/01_weights/best.onnx"
-VIDEO_SOURCE = "TestVN.mp4"
+VIDEO_SOURCE = "TEST.mp4"
 OUTPUT_CSV = "plates_fast_cpu.csv"
 
 SAVE_CROPS_DIR = "plate_images_fast"

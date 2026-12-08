@@ -1,24 +1,65 @@
 image,preprocessed_image,information,conf,bottom_dist_px,score,time
-plate_images_fast/01_24A07816.jpg,plate_images_fast/preprocessed/01_24A07816.jpg,24A07816,0.992,46,0.9386,0:00:01.89
-plate_images_fast/02_24X1_12442.jpg,plate_images_fast/preprocessed/02_24X1_12442.jpg,24X1 12442,0.9823,92,0.8895,0:00:04.09
-plate_images_fast/03_24C_09238.jpg,plate_images_fast/preprocessed/03_24C_09238.jpg,24C 09238,0.9682,357,0.7482,0:00:07.79
-plate_images_fast/04_29K10425.jpg,plate_images_fast/preprocessed/04_29K10425.jpg,29K10425,0.9846,111,0.896,0:00:09.09
-plate_images_fast/05_2481_33976.jpg,plate_images_fast/preprocessed/05_2481_33976.jpg,2481 33976,0.9431,333,0.7262,0:00:13.19
-plate_images_fast/06_24A_00919.jpg,plate_images_fast/preprocessed/06_24A_00919.jpg,24A 00919,0.9764,97,0.8838,0:00:21.69
-plate_images_fast/07_2481_04574.jpg,plate_images_fast/preprocessed/07_2481_04574.jpg,2481 04574,0.8655,167,0.6944,0:00:33.69
-plate_images_fast/08_24B1_7571.jpg,plate_images_fast/preprocessed/08_24B1_7571.jpg,24B1 7571,0.8637,278,0.6627,0:00:33.89
-plate_images_fast/09_24A_16947.jpg,plate_images_fast/preprocessed/09_24A_16947.jpg,24A 16947,0.9847,425,0.7696,0:00:52.49
-plate_images_fast/10_2181_99154.jpg,plate_images_fast/preprocessed/10_2181_99154.jpg,2181 99154,0.9332,92,0.8267,0:00:52.89
-plate_images_fast/11_248_00322.jpg,plate_images_fast/preprocessed/11_248_00322.jpg,248 00322,0.9482,295,0.6756,0:00:56.59
-plate_images_fast/12_47A_40194.jpg,plate_images_fast/preprocessed/12_47A_40194.jpg,47A 40194,0.9986,84,0.9244,0:00:58.09
-plate_images_fast/13_24A1_17752.jpg,plate_images_fast/preprocessed/13_24A1_17752.jpg,24A1 17752,0.9129,377,0.7127,0:00:58.39
-plate_images_fast/14_24A_22803.jpg,plate_images_fast/preprocessed/14_24A_22803.jpg,24A 22803,0.9973,412,0.7855,0:01:00.19
-plate_images_fast/15_24A_16033.jpg,plate_images_fast/preprocessed/15_24A_16033.jpg,24A 16033,0.9933,81,0.8747,0:01:08.99
-plate_images_fast/16_24P4_6275.jpg,plate_images_fast/preprocessed/16_24P4_6275.jpg,24P4 6275,0.9579,185,0.7854,0:01:13.99
-plate_images_fast/17_21V7_8713.jpg,plate_images_fast/preprocessed/17_21V7_8713.jpg,21V7 8713,0.9734,98,0.8615,0:01:14.19
-plate_images_fast/18_24A_12429.jpg,plate_images_fast/preprocessed/18_24A_12429.jpg,24A 12429,0.992,170,0.8696,0:01:15.89
-plate_images_fast/19_24A_20497E.jpg,plate_images_fast/preprocessed/19_24A_20497E.jpg,24A 20497E,0.9534,277,0.7712,0:01:17.09
-plate_images_fast/20_24B2_27427.jpg,plate_images_fast/preprocessed/20_24B2_27427.jpg,24B2 27427,0.9581,238,0.7783,0:01:20.09
-plate_images_fast/21_24B11_32150.jpg,plate_images_fast/preprocessed/21_24B11_32150.jpg,24B11 32150,0.9618,117,0.7736,0:01:24.29
-plate_images_fast/22_24A_07772.jpg,plate_images_fast/preprocessed/22_24A_07772.jpg,24A 07772,0.9897,93,0.8749,0:01:27.89
-plate_images_fast/23_24A12355.jpg,plate_images_fast/preprocessed/23_24A12355.jpg,24A12355,0.9879,724,0.6657,0:01:31.89
+plate_images_fast/01_HG53_LLP.jpg,plate_images_fast/preprocessed/01_HG53_LLP.jpg,HG53 LLP,0.9902,546,0.6427,0:00:00.10
+plate_images_fast/02_KL57_ZYY.jpg,plate_images_fast/preprocessed/02_KL57_ZYY.jpg,KL57 ZYY,0.9907,819,0.6277,0:00:00.10
+plate_images_fast/03_FXI5_KZR.jpg,plate_images_fast/preprocessed/03_FXI5_KZR.jpg,FXI5 KZR,0.9504,963,0.599,0:00:00.10
+plate_images_fast/04_GY14_NAO.jpg,plate_images_fast/preprocessed/04_GY14_NAO.jpg,GY14 NAO,0.9125,73,0.6922,0:00:00.90
+plate_images_fast/05_LRO5_OUL.jpg,plate_images_fast/preprocessed/05_LRO5_OUL.jpg,LRO5 OUL,0.962,971,0.6066,0:00:00.90
+plate_images_fast/06_GDI6_YXG.jpg,plate_images_fast/preprocessed/06_GDI6_YXG.jpg,GDI6 YXG,0.9592,840,0.6217,0:00:01.70
+plate_images_fast/07_S666_NJP.jpg,plate_images_fast/preprocessed/07_S666_NJP.jpg,S666 NJP,0.9687,15,0.7609,0:00:02.80
+plate_images_fast/08_DE19_SVC.jpg,plate_images_fast/preprocessed/08_DE19_SVC.jpg,DE19 SVC,0.9351,839,0.5968,0:00:02.80
+plate_images_fast/09_GOSYXG.jpg,plate_images_fast/preprocessed/09_GOSYXG.jpg,GOSYXG,0.8525,384,0.5318,0:00:03.10
+plate_images_fast/10_LB65_DTV.jpg,plate_images_fast/preprocessed/10_LB65_DTV.jpg,LB65 DTV,0.9488,70,0.7238,0:00:03.70
+plate_images_fast/11_GY64_VZG.jpg,plate_images_fast/preprocessed/11_GY64_VZG.jpg,GY64 VZG,0.9628,91,0.7288,0:00:04.50
+plate_images_fast/12_LD12_GFU.jpg,plate_images_fast/preprocessed/12_LD12_GFU.jpg,LD12 GFU,0.9549,847,0.6065,0:00:04.50
+plate_images_fast/13_PJ66_HFW.jpg,plate_images_fast/preprocessed/13_PJ66_HFW.jpg,PJ66 HFW,0.9894,180,0.731,0:00:04.70
+plate_images_fast/14_PK07_RXV.jpg,plate_images_fast/preprocessed/14_PK07_RXV.jpg,PK07 RXV,0.9822,51,0.7505,0:00:05.20
+plate_images_fast/15_LM64_LMF.jpg,plate_images_fast/preprocessed/15_LM64_LMF.jpg,LM64 LMF,0.9743,166,0.7522,0:00:06.10
+plate_images_fast/16_YBI9_XPR.jpg,plate_images_fast/preprocessed/16_YBI9_XPR.jpg,YBI9 XPR,0.9649,985,0.5919,0:00:06.10
+plate_images_fast/17_LA07_NBA.jpg,plate_images_fast/preprocessed/17_LA07_NBA.jpg,LA07 NBA,0.9778,815,0.6444,0:00:06.90
+plate_images_fast/18_GPI9_XDO.jpg,plate_images_fast/preprocessed/18_GPI9_XDO.jpg,GPI9 XDO,0.8448,42,0.6548,0:00:07.40
+plate_images_fast/19_LF64_KOA.jpg,plate_images_fast/preprocessed/19_LF64_KOA.jpg,LF64 KOA,0.9044,13,0.6815,0:00:08.40
+plate_images_fast/20_TX12_246.jpg,plate_images_fast/preprocessed/20_TX12_246.jpg,TX12 246,0.9782,824,0.6119,0:00:09.20
+plate_images_fast/21_OFLI_EPN.jpg,plate_images_fast/preprocessed/21_OFLI_EPN.jpg,OFLI EPN,0.7556,25,0.571,0:00:09.20
+plate_images_fast/22_LOE33EPN.jpg,plate_images_fast/preprocessed/22_LOE33EPN.jpg,LOE33EPN,0.8594,253,0.6018,0:00:09.30
+plate_images_fast/23_GVIL_EXP.jpg,plate_images_fast/preprocessed/23_GVIL_EXP.jpg,GVIL EXP,0.9732,118,0.7244,0:00:10.50
+plate_images_fast/24_IT333JEL.jpg,plate_images_fast/preprocessed/24_IT333JEL.jpg,IT333JEL,0.9785,777,0.6338,0:00:10.70
+plate_images_fast/25_NA54_KKP.jpg,plate_images_fast/preprocessed/25_NA54_KKP.jpg,NA54 KKP,0.9934,230,0.7034,0:00:12.90
+plate_images_fast/26_GF67_KVT.jpg,plate_images_fast/preprocessed/26_GF67_KVT.jpg,GF67 KVT,0.9065,82,0.66,0:00:12.90
+plate_images_fast/27_WV57_ZGF.jpg,plate_images_fast/preprocessed/27_WV57_ZGF.jpg,WV57 ZGF,0.9411,838,0.5901,0:00:15.70
+plate_images_fast/28_HG59_0BN.jpg,plate_images_fast/preprocessed/28_HG59_0BN.jpg,HG59 0BN,0.9315,48,0.7273,0:00:16.20
+plate_images_fast/29_KR09_EUF.jpg,plate_images_fast/preprocessed/29_KR09_EUF.jpg,KR09 EUF,0.8958,18,0.714,0:00:17.30
+plate_images_fast/30_LJI6_GTL.jpg,plate_images_fast/preprocessed/30_LJI6_GTL.jpg,LJI6 GTL,0.9237,732,0.6354,0:00:17.60
+plate_images_fast/31_LF6S_HNP.jpg,plate_images_fast/preprocessed/31_LF6S_HNP.jpg,LF6S HNP,0.9551,829,0.6259,0:00:18.90
+plate_images_fast/32_LGG9_FPE.jpg,plate_images_fast/preprocessed/32_LGG9_FPE.jpg,LGG9 FPE,0.9685,71,0.7359,0:00:19.90
+plate_images_fast/33_SBI3_XGN.jpg,plate_images_fast/preprocessed/33_SBI3_XGN.jpg,SBI3 XGN,0.8456,824,0.5667,0:00:20.80
+plate_images_fast/34_LJ69_TPY.jpg,plate_images_fast/preprocessed/34_LJ69_TPY.jpg,LJ69 TPY,0.9856,859,0.6571,0:00:21.70
+plate_images_fast/35_HX65_OMG.jpg,plate_images_fast/preprocessed/35_HX65_OMG.jpg,HX65 OMG,0.9048,818,0.5857,0:00:23.60
+plate_images_fast/36_YS2ZRG.jpg,plate_images_fast/preprocessed/36_YS2ZRG.jpg,YS2ZRG,0.8571,1004,0.5176,0:00:23.90
+plate_images_fast/37_KF07_NHA.jpg,plate_images_fast/preprocessed/37_KF07_NHA.jpg,KF07 NHA,0.9782,861,0.6476,0:00:24.30
+plate_images_fast/38_E010_ZDD.jpg,plate_images_fast/preprocessed/38_E010_ZDD.jpg,E010 ZDD,0.868,33,0.6857,0:00:25.50
+plate_images_fast/39_BKEE_WNN.jpg,plate_images_fast/preprocessed/39_BKEE_WNN.jpg,BKEE WNN,0.8438,983,0.5058,0:00:26
+plate_images_fast/40_WX19_SHV.jpg,plate_images_fast/preprocessed/40_WX19_SHV.jpg,WX19 SHV,0.9538,708,0.6369,0:00:26.30
+plate_images_fast/41_T50JGH.jpg,plate_images_fast/preprocessed/41_T50JGH.jpg,T50JGH,0.988,837,0.6177,0:00:26.30
+plate_images_fast/42_BT62_FBB.jpg,plate_images_fast/preprocessed/42_BT62_FBB.jpg,BT62 FBB,0.9551,68,0.7622,0:00:26.50
+plate_images_fast/43_AYI9_ZWW.jpg,plate_images_fast/preprocessed/43_AYI9_ZWW.jpg,AYI9 ZWW,0.9866,515,0.6917,0:00:27.50
+plate_images_fast/44_KN17_VBC.jpg,plate_images_fast/preprocessed/44_KN17_VBC.jpg,KN17 VBC,0.9306,854,0.6013,0:00:28.10
+plate_images_fast/45_DS12_EWD.jpg,plate_images_fast/preprocessed/45_DS12_EWD.jpg,DS12 EWD,0.9742,81,0.7411,0:00:28.30
+plate_images_fast/46_LF67_GHX.jpg,plate_images_fast/preprocessed/46_LF67_GHX.jpg,LF67 GHX,0.9925,551,0.7109,0:00:28.70
+plate_images_fast/47_GJ17_YPG.jpg,plate_images_fast/preprocessed/47_GJ17_YPG.jpg,GJ17 YPG,0.9285,97,0.7039,0:00:28.70
+plate_images_fast/48_EA66_LZT.jpg,plate_images_fast/preprocessed/48_EA66_LZT.jpg,EA66 LZT,0.988,677,0.6513,0:00:29.10
+plate_images_fast/49_GU07_LW0.jpg,plate_images_fast/preprocessed/49_GU07_LW0.jpg,GU07 LW0,0.8977,118,0.6636,0:00:29.70
+plate_images_fast/50_REIG_EOK.jpg,plate_images_fast/preprocessed/50_REIG_EOK.jpg,REIG EOK,0.9286,133,0.7106,0:00:29.90
+plate_images_fast/51_NKG5_MWJ.jpg,plate_images_fast/preprocessed/51_NKG5_MWJ.jpg,NKG5 MWJ,0.9503,32,0.7416,0:00:30.70
+plate_images_fast/52_NK65_MPJ.jpg,plate_images_fast/preprocessed/52_NK65_MPJ.jpg,NK65 MPJ,0.9565,329,0.6872,0:00:31.10
+plate_images_fast/53_EA6S_L2T.jpg,plate_images_fast/preprocessed/53_EA6S_L2T.jpg,EA6S L2T,0.881,362,0.5686,0:00:31.10
+plate_images_fast/54_EK57_LJU.jpg,plate_images_fast/preprocessed/54_EK57_LJU.jpg,EK57 LJU,0.9918,36,0.7544,0:00:32
+plate_images_fast/55_LV07_VFD.jpg,plate_images_fast/preprocessed/55_LV07_VFD.jpg,LV07 VFD,0.9751,118,0.7401,0:00:34.10
+plate_images_fast/56_KS13_XSH.jpg,plate_images_fast/preprocessed/56_KS13_XSH.jpg,KS13 XSH,0.9591,764,0.6555,0:00:34.30
+plate_images_fast/57_KEI8_DGY.jpg,plate_images_fast/preprocessed/57_KEI8_DGY.jpg,KEI8 DGY,0.9354,924,0.572,0:00:34.50
+plate_images_fast/58_LYIRSNHC.jpg,plate_images_fast/preprocessed/58_LYIRSNHC.jpg,LYIRSNHC,0.777,12,0.5645,0:00:36.40
+plate_images_fast/59_YIEE_NHC.jpg,plate_images_fast/preprocessed/59_YIEE_NHC.jpg,YIEE NHC,0.9291,444,0.6274,0:00:36.80
+plate_images_fast/60_VE03_BLJ.jpg,plate_images_fast/preprocessed/60_VE03_BLJ.jpg,VE03 BLJ,0.9812,866,0.6291,0:00:37.60
+plate_images_fast/61_KF17_ED0.jpg,plate_images_fast/preprocessed/61_KF17_ED0.jpg,KF17 ED0,0.8756,102,0.6647,0:00:37.70
+plate_images_fast/62_YK65_FKO.jpg,plate_images_fast/preprocessed/62_YK65_FKO.jpg,YK65 FKO,0.9693,718,0.6308,0:00:39.10
+plate_images_fast/63_VE59_WFS.jpg,plate_images_fast/preprocessed/63_VE59_WFS.jpg,VE59 WFS,0.9816,199,0.7278,0:00:39.90
+plate_images_fast/64_IXZ7_557.jpg,plate_images_fast/preprocessed/64_IXZ7_557.jpg,IXZ7 557,0.9277,220,0.6806,0:00:40.10
