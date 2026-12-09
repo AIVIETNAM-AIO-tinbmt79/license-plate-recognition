@@ -12,6 +12,9 @@ test/
 # Thư mục tạm 
 runs_active/
 
+# Checkpoint CRNN được sinh ra khi huấn luyện
+checkpoints/
+
 # Bỏ checkpoint cuối (chỉ giữ best.pt trong experiments/ để repo gọn ~125 MB)
 experiments/*/01_weights/last.pt
 

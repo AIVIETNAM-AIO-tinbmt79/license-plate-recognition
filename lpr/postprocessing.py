@@ -48,8 +48,8 @@ _VN_PLATE_TEMPLATES: dict[int, list[str]] = {
 
 
 def clean_plate_text(text: str) -> str:
-    """Chuẩn hóa in hoa và loại bỏ toàn bộ ký tự ngoài tập [0-9A-Z]."""
-    return re.sub(r"[^0-9A-Z]", "", text.upper())
+    """Chuẩn hóa in hoa và loại bỏ ký tự ngoài tập chữ/số dùng trên biển số."""
+    return re.sub(r"[^0-9A-ZĐ]", "", text.upper())
 
 
 def _apply_template(chars: list[str], template: str) -> tuple[str, int]:

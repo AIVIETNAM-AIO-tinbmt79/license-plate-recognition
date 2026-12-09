@@ -289,6 +289,23 @@ python test_video.py --source "D:\duong_dan\video.mp4" --model yolo8s --conf 0.4
 python test_video.py --source "D:\duong_dan\video.mp4" --model yolo12s --conf 0.387
 ```
 
+### 6.3. Huấn luyện và kiểm thử CRNN riêng
+
+Nhánh CRNN sử dụng trực tiếp bộ dữ liệu `data_crnn.zip` (12.190 ảnh biển số cùng nhãn CSV), không cần giải nén. Mô hình CNN–BiLSTM–CTC nhận ảnh xám và hỗ trợ `0–9`, `A–Z`, `Đ`; dữ liệu được chia train/validation theo nội dung biển số để hạn chế rò rỉ ảnh trùng nhãn.
+
+```powershell
+# Huấn luyện; checkpoint tốt nhất được lưu tại checkpoints\crnn_best.pt
+python train_crnn.py --data "D:\data_crnn.zip" --epochs 30 --batch-size 16
+
+# Nhận dạng ảnh hoặc toàn bộ ảnh trong một thư mục bằng YOLO + CRNN
+python test_crnn.py --source "D:\duong_dan\anh.jpg" `
+    --checkpoint "checkpoints\crnn_best.pt" --model yolo11s --save-dir "output_crnn" --no-show
+```
+
+Tiền xử lý CRNN nắn góc nghiêng và giữ nguyên biên khi xoay, tự tách/gộp biển hai dòng theo phép chiếu ngang, resize về cao `32 px`, đệm trắng đến rộng tối đa `512 px`, rồi chuẩn hóa về `[-1, 1]`. Khi có sẵn bốn góc biển theo tọa độ trong ROI, `preprocess_plate(roi, corners=...)` thực hiện warp phối cảnh trước deskew. YOLO box không chứa bốn góc, nên pipeline không tự suy đoán phối cảnh từ box; cần truyền góc từ bộ phát hiện keypoint hoặc bước định vị riêng khi cần warp.
+
+Để chạy trên CPU hoặc điều chỉnh thiết lập huấn luyện, xem `python train_crnn.py --help`; `test_crnn.py` hiện nhận một ảnh hoặc thư mục ảnh. Luồng video vẫn có thể kiểm thử bằng EasyOCR qua `test_easyocr.py`.
+
 ---
 
 ## 7. Tài liệu Đề cương Báo cáo Khoa học

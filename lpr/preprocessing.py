@@ -199,13 +199,111 @@ def deskew_affine(image: np.ndarray, angle_deg: float) -> np.ndarray:
     h, w = image.shape[:2]
     center = (w / 2.0, h / 2.0)
     rot_mat = cv2.getRotationMatrix2D(center, angle_deg, 1.0)
+    cos_a = abs(rot_mat[0, 0])
+    sin_a = abs(rot_mat[0, 1])
+    out_w = int(np.ceil(h * sin_a + w * cos_a))
+    out_h = int(np.ceil(h * cos_a + w * sin_a))
+    rot_mat[0, 2] += out_w / 2.0 - center[0]
+    rot_mat[1, 2] += out_h / 2.0 - center[1]
     return cv2.warpAffine(
         image,
         rot_mat,
-        (w, h),
+        (out_w, out_h),
         flags=cv2.INTER_CUBIC,
         borderMode=cv2.BORDER_REPLICATE,
     )
+
+
+def rectify_perspective(
+    image: np.ndarray,
+    corners: Sequence[Sequence[float]],
+) -> np.ndarray:
+    """Rectify an ROI using its four corners; input points may be in any order."""
+    points = np.asarray(corners, dtype=np.float32)
+    if points.shape != (4, 2) or not np.isfinite(points).all():
+        raise ValueError("corners must contain four finite (x, y) points.")
+
+    ordered = np.empty((4, 2), dtype=np.float32)
+    sums = points.sum(axis=1)
+    deltas = points[:, 1] - points[:, 0]
+    ordered[0] = points[np.argmin(sums)]
+    ordered[1] = points[np.argmin(deltas)]
+    ordered[2] = points[np.argmax(sums)]
+    ordered[3] = points[np.argmax(deltas)]
+    if len(np.unique(ordered, axis=0)) != 4 or not cv2.isContourConvex(
+        ordered.astype(np.int32).reshape(-1, 1, 2)
+    ):
+        raise ValueError("corners must describe a convex quadrilateral.")
+
+    top_left, top_right, bottom_right, bottom_left = ordered
+    width = max(
+        int(round(np.linalg.norm(bottom_right - bottom_left))),
+        int(round(np.linalg.norm(top_right - top_left))),
+    )
+    height = max(
+        int(round(np.linalg.norm(top_right - bottom_right))),
+        int(round(np.linalg.norm(top_left - bottom_left))),
+    )
+    if width < 2 or height < 2:
+        raise ValueError("corners must form a quadrilateral at least 2 pixels wide and high.")
+
+    destination = np.array(
+        [[0, 0], [width - 1, 0], [width - 1, height - 1], [0, height - 1]],
+        dtype=np.float32,
+    )
+    matrix = cv2.getPerspectiveTransform(ordered, destination)
+    return cv2.warpPerspective(
+        image,
+        matrix,
+        (width, height),
+        flags=cv2.INTER_CUBIC,
+        borderMode=cv2.BORDER_REPLICATE,
+    )
+
+
+def split_and_join_two_line(
+    image: np.ndarray,
+    *,
+    two_line: bool | None = None,
+    aspect_threshold: float = 2.2,
+    gap_px: int = 5,
+) -> tuple[np.ndarray, bool]:
+    """Join a two-row plate into one row, preserving top-to-bottom reading order."""
+    if image.size == 0:
+        raise ValueError("Cannot split an empty plate image.")
+    gray = to_grayscale(image)
+    height, width = gray.shape
+    if two_line is None:
+        two_line = width / float(max(1, height)) < aspect_threshold
+    if not two_line or height < 4:
+        return gray.copy(), False
+
+    binary = cv2.threshold(
+        gray, 0, 255, cv2.THRESH_BINARY_INV | cv2.THRESH_OTSU
+    )[1]
+    projection = binary.mean(axis=1).astype(np.float32)
+    projection = np.convolve(projection, np.ones(5, dtype=np.float32) / 5.0, mode="same")
+    first = max(1, int(round(height * 0.35)))
+    last = min(height - 1, int(round(height * 0.65)))
+    split_y = (
+        first + int(np.argmin(projection[first:last]))
+        if first < last
+        else height // 2
+    )
+    if split_y <= 0 or split_y >= height:
+        split_y = height // 2
+
+    top = gray[:split_y]
+    bottom = gray[split_y:]
+    part_height = max(top.shape[0], bottom.shape[0])
+
+    def resize_height(part: np.ndarray) -> np.ndarray:
+        part_width = max(1, int(round(part.shape[1] * part_height / part.shape[0])))
+        interpolation = cv2.INTER_CUBIC if part_height > part.shape[0] else cv2.INTER_AREA
+        return cv2.resize(part, (part_width, part_height), interpolation=interpolation)
+
+    gap = np.full((part_height, max(0, gap_px)), 255, dtype=np.uint8)
+    return np.hstack((resize_height(top), gap, resize_height(bottom))), True
 
 
 def binarize_and_morph(
@@ -255,6 +353,7 @@ def add_ocr_border(image: np.ndarray, pad_px: int = 14) -> np.ndarray:
 def preprocess_plate(
     roi: np.ndarray,
     config: PreprocessConfig | None = None,
+    corners: Sequence[Sequence[float]] | None = None,
 ) -> PreprocessResult:
     """Thực thi toàn bộ chuỗi tiền xử lý ảnh biển số và lưu lại các bước trung gian."""
     if roi.size == 0:
@@ -264,6 +363,9 @@ def preprocess_plate(
     step_images: dict[str, np.ndarray] = {"01_raw": roi.copy()}
 
     work = roi.copy()
+    if corners is not None:
+        work = rectify_perspective(work, corners)
+        step_images["02_perspective"] = work.copy()
     is_two_line = (work.shape[1] / float(max(1, work.shape[0]))) < cfg.two_line_aspect_threshold
     if cfg.use_bicubic:
         work, is_two_line = upscale_bicubic(
@@ -272,10 +374,10 @@ def preprocess_plate(
             min_height_two_line=cfg.min_height_two_line,
             two_line_aspect_threshold=cfg.two_line_aspect_threshold,
         )
-        step_images["02_bicubic"] = work.copy()
+        step_images["03_bicubic"] = work.copy()
 
     gray = to_grayscale(work)
-    step_images["03_gray"] = gray.copy()
+    step_images["04_gray"] = gray.copy()
 
     if cfg.use_clahe:
         gray = apply_clahe_gray(
@@ -283,7 +385,7 @@ def preprocess_plate(
             clip_limit=cfg.clahe_clip_limit,
             tile_grid=cfg.clahe_tile_grid,
         )
-        step_images["04_clahe"] = gray.copy()
+        step_images["05_clahe"] = gray.copy()
 
     if cfg.use_bilateral:
         gray = cv2.bilateralFilter(
@@ -292,7 +394,7 @@ def preprocess_plate(
             sigmaColor=cfg.bilateral_sigma_color,
             sigmaSpace=cfg.bilateral_sigma_space,
         )
-        step_images["05_bilateral"] = gray.copy()
+        step_images["06_bilateral"] = gray.copy()
 
     skew_angle = 0.0
     if cfg.use_deskew:
@@ -303,19 +405,19 @@ def preprocess_plate(
             max_abs_angle=cfg.max_skew_angle,
             min_abs_angle=cfg.min_skew_angle,
         )
-        step_images["06_canny_edges"] = edges
+        step_images["07_canny_edges"] = edges
         roi_enh = deskew_affine(gray, skew_angle)
     else:
         roi_enh = gray.copy()
 
-    step_images["07_roi_enh"] = roi_enh.copy()
+    step_images["08_roi_enh"] = roi_enh.copy()
 
     roi_ocr_input = (
         add_ocr_border(roi_enh, pad_px=cfg.border_pad_px)
         if cfg.use_border_pad
         else roi_enh.copy()
     )
-    step_images["08_roi_ocr_input"] = roi_ocr_input.copy()
+    step_images["09_roi_ocr_input"] = roi_ocr_input.copy()
 
     roi_bin: np.ndarray | None = None
     if cfg.use_binarize:
@@ -325,7 +427,7 @@ def preprocess_plate(
             c_val=cfg.adaptive_c,
             kernel_size=cfg.morph_kernel_size,
         )
-        step_images["09_roi_bin"] = roi_bin.copy()
+        step_images["10_roi_bin"] = roi_bin.copy()
 
     return PreprocessResult(
         roi_raw=roi,
