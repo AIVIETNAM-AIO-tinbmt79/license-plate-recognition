@@ -300,11 +300,21 @@ python train_crnn.py --data "D:\data_crnn.zip" --epochs 30 --batch-size 16
 # Nhận dạng ảnh hoặc toàn bộ ảnh trong một thư mục bằng YOLO + CRNN
 python test_crnn.py --source "D:\duong_dan\anh.jpg" `
     --checkpoint "checkpoints\crnn_best.pt" --model yolo11s --save-dir "output_crnn" --no-show
+
+# Xem video hoặc webcam trực tiếp; CRNN nhận dạng mỗi track sau mỗi 5 frame
+python test_crnn.py --source "D:\duong_dan\video.mp4" `
+    --checkpoint "checkpoints\crnn_best.pt" --model yolo11s --ocr-interval 5
+python test_crnn.py --source 0 `
+    --checkpoint "checkpoints\crnn_best.pt" --model yolo11s --ocr-interval 5
+
+# Thêm --save-video để lưu video có khung YOLO và kết quả CRNN
+python test_crnn.py --source "D:\duong_dan\video.mp4" `
+    --checkpoint "checkpoints\crnn_best.pt" --model yolo11s --ocr-interval 5 --save-video
 ```
 
 Tiền xử lý CRNN nắn góc nghiêng và giữ nguyên biên khi xoay, tự tách/gộp biển hai dòng theo phép chiếu ngang, resize về cao `32 px`, đệm trắng đến rộng tối đa `512 px`, rồi chuẩn hóa về `[-1, 1]`. Khi có sẵn bốn góc biển theo tọa độ trong ROI, `preprocess_plate(roi, corners=...)` thực hiện warp phối cảnh trước deskew. YOLO box không chứa bốn góc, nên pipeline không tự suy đoán phối cảnh từ box; cần truyền góc từ bộ phát hiện keypoint hoặc bước định vị riêng khi cần warp.
 
-Để chạy trên CPU hoặc điều chỉnh thiết lập huấn luyện, xem `python train_crnn.py --help`; `test_crnn.py` hiện nhận một ảnh hoặc thư mục ảnh. Luồng video vẫn có thể kiểm thử bằng EasyOCR qua `test_easyocr.py`.
+Trong video, YOLO tracking duy trì kết quả OCR của từng biển và mặc định chỉ chạy lại CRNN sau mỗi 5 frame cho mỗi track; nhấn `SPACE` để tạm dừng, `Q` hoặc `ESC` để thoát. `--save-video` lưu kết quả trong `output_crnn` (hoặc thư mục truyền qua `--save-dir`). Video chạy CPU có thể chậm do YOLO vẫn phân tích từng frame. Để xem đầy đủ tùy chọn, chạy `python test_crnn.py --help`; `test_easyocr.py` vẫn là pipeline video riêng cho EasyOCR.
 
 ---
 

@@ -2,6 +2,8 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import cv2
 import numpy as np
@@ -23,7 +25,38 @@ from lpr.preprocessing import (
     rectify_perspective,
     split_and_join_two_line,
 )
+from test_crnn import run_on_video
 from train_crnn import split_by_label
+
+
+class _FakeVideoCapture:
+    def __init__(self) -> None:
+        self.frames = [np.zeros((48, 96, 3), dtype=np.uint8) for _ in range(2)]
+        self.released = False
+
+    def isOpened(self) -> bool:
+        return True
+
+    def get(self, _property: int) -> float:
+        return 30.0
+
+    def read(self) -> tuple[bool, np.ndarray | None]:
+        if self.frames:
+            return True, self.frames.pop(0)
+        return False, None
+
+    def release(self) -> None:
+        self.released = True
+
+
+class _FakeDetector:
+    def track(self, *_args: object, **_kwargs: object) -> list:
+        return [SimpleNamespace(boxes=None)]
+
+
+class _FakeRecognizer:
+    def recognize(self, _image: np.ndarray) -> str:
+        return "12A3456"
 
 
 class CRNNTests(unittest.TestCase):
@@ -101,6 +134,30 @@ class CRNNTests(unittest.TestCase):
             recognizer = CRNNRecognizer(checkpoint, device="cpu")
             image = np.full((48, 180, 3), 255, dtype=np.uint8)
             self.assertIsInstance(recognizer.recognize(image), str)
+
+    def test_video_pipeline_reads_frames_and_releases_capture(self) -> None:
+        capture = _FakeVideoCapture()
+        args = SimpleNamespace(
+            save_video=False,
+            save_dir=None,
+            no_show=True,
+            imgsz=640,
+            conf=0.316,
+            margin=0.08,
+            ocr_interval=5,
+        )
+        with tempfile.TemporaryDirectory() as temp_dir:
+            with patch("test_crnn.cv2.VideoCapture", return_value=capture):
+                stats = run_on_video(
+                    "sample.mp4",
+                    _FakeDetector(),
+                    _FakeRecognizer(),
+                    "cpu",
+                    args,
+                    Path(temp_dir),
+                )
+        self.assertEqual(stats, (2, 0))
+        self.assertTrue(capture.released)
 
     def test_validation_split_keeps_each_plate_label_in_one_partition(self) -> None:
         from lpr.crnn import PlateSample
