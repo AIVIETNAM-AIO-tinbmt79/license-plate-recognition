@@ -297,6 +297,9 @@ Nhánh CRNN sử dụng trực tiếp bộ dữ liệu `data_crnn.zip` (12.190 �
 # Huấn luyện; checkpoint tốt nhất được lưu tại checkpoints\crnn_best.pt
 python train_crnn.py --data "D:\data_crnn.zip" --epochs 30 --batch-size 16
 
+# Tiếp tục từ checkpoint lần trước (crnn_last.pt, hoặc crnn_best.pt cũ)
+python train_crnn.py --data "D:\data_crnn.zip" --epochs 30 --batch-size 16 --resume
+
 # Nhận dạng ảnh hoặc toàn bộ ảnh trong một thư mục bằng YOLO + CRNN
 python test_crnn.py --source "D:\duong_dan\anh.jpg" `
     --checkpoint "checkpoints\crnn_best.pt" --model yolo11s --save-dir "output_crnn" --no-show
@@ -314,7 +317,9 @@ python test_crnn.py --source "D:\duong_dan\video.mp4" `
 
 Tiền xử lý CRNN nắn góc nghiêng và giữ nguyên biên khi xoay, tự tách/gộp biển hai dòng theo phép chiếu ngang, resize về cao `32 px`, đệm trắng đến rộng tối đa `512 px`, rồi chuẩn hóa về `[-1, 1]`. Khi có sẵn bốn góc biển theo tọa độ trong ROI, `preprocess_plate(roi, corners=...)` thực hiện warp phối cảnh trước deskew. YOLO box không chứa bốn góc, nên pipeline không tự suy đoán phối cảnh từ box; cần truyền góc từ bộ phát hiện keypoint hoặc bước định vị riêng khi cần warp.
 
-Trong video, YOLO tracking duy trì kết quả OCR của từng biển và mặc định chỉ chạy lại CRNN sau mỗi 5 frame cho mỗi track; nhấn `SPACE` để tạm dừng, `Q` hoặc `ESC` để thoát. `--save-video` lưu kết quả trong `output_crnn` (hoặc thư mục truyền qua `--save-dir`). Video chạy CPU có thể chậm do YOLO vẫn phân tích từng frame. Để xem đầy đủ tùy chọn, chạy `python test_crnn.py --help`; `test_easyocr.py` vẫn là pipeline video riêng cho EasyOCR.
+Ảnh tiền xử lý trong lúc train được cache trong RAM ở dạng float16; mỗi batch chỉ pad tới độ rộng ảnh lớn nhất trong batch thay vì luôn chạy CNN trên toàn bộ 512 px. Mặc định cứ 10 batch (và ngay sau batch đầu tiên) sẽ in tiến độ và ETA; `--no-cache` tắt cache nếu cần giảm sử dụng RAM. `--resume` tiếp tục từ `checkpoints\crnn_last.pt` (đã lưu trạng thái optimizer sau mỗi epoch); với checkpoint cũ chỉ có `crnn_best.pt`, mô hình tiếp tục từ epoch sau nhưng optimizer được khởi tạo lại.
+
+Trong video, YOLO tracking duy trì kết quả OCR của từng biển và mặc định chỉ chạy lại CRNN sau mỗi 5 frame cho mỗi track; nhấn `SPACE` để tạm dừng, `Q` hoặc `ESC` để thoát. `--save-video` lưu kết quả trong `output_crnn` (hoặc thư mục truyền qua `--save-dir`). Video chạy CPU vẫn có thể chậm do YOLO phân tích từng frame. Để xem đầy đủ tùy chọn, chạy `python test_crnn.py --help`; `test_easyocr.py` vẫn là pipeline video riêng cho EasyOCR.
 
 ---
 

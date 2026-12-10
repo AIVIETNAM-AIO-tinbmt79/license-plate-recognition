@@ -14,6 +14,7 @@ from lpr.crnn import (
     CRNN,
     CRNNRecognizer,
     PlateDataset,
+    collate_plate_batch,
     decode_greedy,
     load_plate_samples,
     minimum_ctc_frames,
@@ -199,10 +200,27 @@ class CRNNTests(unittest.TestCase):
 
             samples, archive = load_plate_samples(archive_path)
             self.assertEqual(len(samples), 2)
-            image, target, width = PlateDataset(samples[:1], archive)[0]
-            self.assertEqual(tuple(image.shape), (1, 32, 512))
+            dataset = PlateDataset(samples, archive)
+            image, target, width = dataset[0]
+            self.assertEqual(tuple(image.shape), (1, 32, ((width + 3) // 4) * 4))
             self.assertEqual(target.numel(), 7)
             self.assertGreater(width, 0)
+            cached_image, _, cached_width = dataset[0]
+            self.assertEqual(width, cached_width)
+            self.assertTrue(torch.allclose(image, cached_image, atol=1e-3))
+            dataset.close()
+
+    def test_batch_padding_uses_widest_sample_not_fixed_canvas(self) -> None:
+        image_1 = torch.full((1, 32, 80), -1.0)
+        image_2 = torch.full((1, 32, 128), -1.0)
+        batch, _, input_lengths, _ = collate_plate_batch(
+            [
+                (image_1, torch.tensor([1, 2]), 79),
+                (image_2, torch.tensor([3, 4]), 127),
+            ]
+        )
+        self.assertEqual(tuple(batch.shape), (2, 1, 32, 128))
+        self.assertEqual(input_lengths.tolist(), [19, 31])
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import random
+import time
 from collections import defaultdict
 from pathlib import Path
 
@@ -34,6 +35,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     parser.add_argument("--num-workers", type=int, default=0)
+    parser.add_argument("--no-cache", action="store_true", help="Disable in-memory preprocessed-image caching.")
+    parser.add_argument("--log-interval", type=int, default=10, help="Print batch progress every N batches.")
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume from checkpoints/crnn_last.pt, or the best checkpoint if no last checkpoint exists.",
+    )
     return parser.parse_args()
 
 
@@ -109,6 +117,10 @@ def main() -> None:
     args = parse_args()
     if args.epochs < 1 or args.batch_size < 1 or args.num_workers < 0:
         raise ValueError("epochs and batch-size must be positive; num-workers cannot be negative.")
+    if args.log_interval < 1:
+        raise ValueError("--log-interval must be positive.")
+    if args.num_workers > 0 and not args.no_cache:
+        raise ValueError("Use --no-cache with --num-workers > 0 to avoid duplicating cache in workers.")
     if args.device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested but is not available.")
     device = torch.device(
@@ -125,7 +137,7 @@ def main() -> None:
         args.validation_fraction,
         args.seed,
     )
-    dataset = PlateDataset(samples, archive_path)
+    dataset = PlateDataset(samples, archive_path, cache_images=not args.no_cache)
     train_loader = DataLoader(
         Subset(dataset, train_indices),
         batch_size=args.batch_size,
@@ -146,16 +158,42 @@ def main() -> None:
     criterion = nn.CTCLoss(blank=0, zero_infinity=False)
     output_path = Path(args.output).expanduser().resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    last_path = output_path.with_name(f"{output_path.stem}_last{output_path.suffix}")
+    start_epoch = 1
     best_val_loss = float("inf")
+    if args.resume:
+        resume_path = last_path if last_path.is_file() else output_path
+        if not resume_path.is_file():
+            raise FileNotFoundError(
+                f"No checkpoint to resume from: {last_path} or {output_path}"
+            )
+        state = torch.load(resume_path, map_location=device, weights_only=True)
+        if state.get("alphabet") != ALPHABET or int(state.get("num_classes", -1)) != NUM_CLASSES:
+            raise ValueError(f"Checkpoint has an incompatible character alphabet: {resume_path}")
+        model.load_state_dict(state["model_state"])
+        if "optimizer_state" in state:
+            optimizer.load_state_dict(state["optimizer_state"])
+        start_epoch = int(state.get("epoch", 0)) + 1
+        best_val_loss = float(state.get("best_val_loss", state.get("validation_loss", float("inf"))))
+        if start_epoch > args.epochs:
+            raise ValueError(
+                f"Checkpoint is already at epoch {start_epoch - 1}; set --epochs higher to continue."
+            )
+        print(
+            f"Resuming from {resume_path} at epoch {start_epoch}; "
+            f"optimizer {'restored' if 'optimizer_state' in state else 'reinitialized'}."
+        )
 
     print(
         f"Samples: {len(samples)} | train: {len(train_indices)} | "
         f"validation: {len(validation_indices)} | device: {device}"
     )
-    for epoch in range(1, args.epochs + 1):
+    for epoch in range(start_epoch, args.epochs + 1):
         model.train()
         train_loss_total = 0.0
         train_examples = 0
+        epoch_started = time.perf_counter()
+        batch_count = len(train_loader)
         for batch_index, (images, targets, input_lengths, target_lengths) in enumerate(train_loader, 1):
             images = images.to(device)
             targets = targets.to(device)
@@ -174,6 +212,18 @@ def main() -> None:
             count = images.shape[0]
             train_loss_total += float(loss.item()) * count
             train_examples += count
+            if batch_index == 1 or batch_index % args.log_interval == 0 or batch_index == batch_count:
+                elapsed = time.perf_counter() - epoch_started
+                batches_per_second = batch_index / elapsed if elapsed > 0 else 0.0
+                eta = (batch_count - batch_index) / batches_per_second if batches_per_second > 0 else 0.0
+                running_loss = train_loss_total / max(1, train_examples)
+                print(
+                    f"\rEpoch {epoch:03d}/{args.epochs} | "
+                    f"batch {batch_index}/{batch_count} | "
+                    f"train loss {running_loss:.4f} | ETA {eta / 60:.1f} min",
+                    end="\n" if batch_index == batch_count else "",
+                    flush=True,
+                )
 
         validation_loss, validation_accuracy = evaluate(
             model,
@@ -204,6 +254,23 @@ def main() -> None:
                 output_path,
             )
             print(f"Saved best checkpoint: {output_path}")
+        torch.save(
+            {
+                "model_state": model.state_dict(),
+                "optimizer_state": optimizer.state_dict(),
+                "alphabet": ALPHABET,
+                "input_height": 32,
+                "max_width": 512,
+                "hidden_size": 256,
+                "validation_loss": validation_loss,
+                "validation_exact_match": validation_accuracy,
+                "best_val_loss": best_val_loss,
+                "epoch": epoch,
+                "num_classes": NUM_CLASSES,
+            },
+            last_path,
+        )
+        print(f"Saved resume checkpoint: {last_path}")
 
 
 if __name__ == "__main__":

@@ -229,11 +229,14 @@ class PlateDataset(Dataset[tuple[torch.Tensor, torch.Tensor, int]]):
         *,
         input_height: int = 32,
         max_width: int = 512,
+        cache_images: bool = True,
     ) -> None:
         self.samples = list(samples)
         self.archive_path = archive_path
         self.input_height = input_height
         self.max_width = max_width
+        self.cache_images = cache_images
+        self._image_cache: dict[int, tuple[torch.Tensor, int]] = {}
         self._archive: zipfile.ZipFile | None = None
 
     def __len__(self) -> int:
@@ -241,30 +244,49 @@ class PlateDataset(Dataset[tuple[torch.Tensor, torch.Tensor, int]]):
 
     def __getitem__(self, index: int) -> tuple[torch.Tensor, torch.Tensor, int]:
         sample = self.samples[index]
-        if self.archive_path is not None:
-            if self._archive is None:
-                self._archive = zipfile.ZipFile(self.archive_path)
-            encoded = self._archive.read(sample.image_path)
-            image = cv2.imdecode(np.frombuffer(encoded, dtype=np.uint8), cv2.IMREAD_COLOR)
+        cached = self._image_cache.get(index)
+        if cached is not None:
+            cached_image, width = cached
+            image_tensor = cached_image.to(dtype=torch.float32).unsqueeze(0)
         else:
-            image = cv2.imread(sample.image_path, cv2.IMREAD_COLOR)
-        if image is None:
-            raise ValueError(f"Could not decode dataset image: {sample.image_path}")
+            if self.archive_path is not None:
+                if self._archive is None:
+                    self._archive = zipfile.ZipFile(self.archive_path)
+                encoded = self._archive.read(sample.image_path)
+                image = cv2.imdecode(np.frombuffer(encoded, dtype=np.uint8), cv2.IMREAD_COLOR)
+            else:
+                image = cv2.imread(sample.image_path, cv2.IMREAD_COLOR)
+            if image is None:
+                raise ValueError(f"Could not decode dataset image: {sample.image_path}")
 
-        needed_frames = minimum_ctc_frames(sample.label)
-        tensor, width = prepare_crnn_input(
-            image,
-            input_height=self.input_height,
-            max_width=self.max_width,
-            min_width=needed_frames * CRNN.width_reduction,
-        )
+            needed_frames = minimum_ctc_frames(sample.label)
+            image_tensor, width = prepare_crnn_input(
+                image,
+                input_height=self.input_height,
+                max_width=self.max_width,
+                min_width=needed_frames * CRNN.width_reduction,
+            )
+            padded_width = min(self.max_width, ((width + 3) // 4) * 4)
+            image_tensor = image_tensor[:, :, :padded_width].contiguous()
+            if self.cache_images:
+                self._image_cache[index] = (
+                    image_tensor.squeeze(0).to(dtype=torch.float16).contiguous(),
+                    width,
+                )
+
         target = torch.tensor([CHAR_TO_INDEX[char] for char in sample.label], dtype=torch.long)
-        return tensor, target, width
+        return image_tensor, target, width
 
     def __getstate__(self) -> dict:
         state = self.__dict__.copy()
         state["_archive"] = None
+        state["_image_cache"] = {}
         return state
+
+    def close(self) -> None:
+        if self._archive is not None:
+            self._archive.close()
+            self._archive = None
 
 
 def collate_plate_batch(
@@ -273,8 +295,21 @@ def collate_plate_batch(
     images, targets, widths = zip(*batch)
     target_lengths = torch.tensor([target.numel() for target in targets], dtype=torch.long)
     input_widths = torch.tensor(widths, dtype=torch.long)
+    batch_width = min(
+        max(image.shape[-1] for image in images),
+        ((max(widths) + 3) // 4) * 4,
+    )
     return (
-        torch.stack(images),
+        torch.stack(
+            [
+                torch.nn.functional.pad(
+                    image,
+                    (0, batch_width - image.shape[-1]),
+                    value=-1.0,
+                )
+                for image in images
+            ]
+        ),
         torch.cat(targets),
         CRNN.output_lengths(input_widths),
         target_lengths,
